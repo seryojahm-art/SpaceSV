@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spacesv",
+  "compatibility_date": "2026-12-14",
+  "build": {
+    "command": "bash ./prepare-assets.sh"
+  },
+  "assets": {
+    "directory": "./SpaceSV_10_9_Browser_Fix_v2"
+  }
+}
