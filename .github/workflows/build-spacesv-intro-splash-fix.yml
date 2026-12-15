@@ -1,0 +1,119 @@
+name: Build SpaceSV 10.9 intro splash fix
+on:
+  push:
+    branches:
+      - fix/spacesv-intro-splash-20261215
+permissions:
+  contents: read
+jobs:
+  build-fixed-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch only the browser intro in app.html
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import hashlib, re
+
+          src = Path("SpaceSV_10_9_Browser_Fix_v2.zip")
+          out = Path("SpaceSV_10_9_IntroSplash_Fixed.zip")
+          if not src.exists():
+              raise SystemExit("Original ZIP is missing")
+
+          with ZipFile(src, "r") as zin:
+              bad = zin.testzip()
+              if bad:
+                  raise SystemExit("Original ZIP failed integrity check: " + bad)
+              names = zin.namelist()
+              if names.count("app.html") != 1:
+                  raise SystemExit("Expected exactly one root app.html")
+              original_app = zin.read("app.html").decode("utf-8")
+              apk_names = [n for n in names if n.lower().endswith(".apk")]
+              if len(apk_names) != 1:
+                  raise SystemExit("Expected exactly one APK")
+              original_apk_sha = hashlib.sha256(zin.read(apk_names[0])).hexdigest()
+
+              launcher_script = """<script>/* SpaceSV web launch: skip the branded intro only on HTTP(S). */
+          try{if(location.protocol==='https:'||location.protocol==='http:'){document.documentElement.classList.add('spacesv-browser-launch');}}catch(e){}
+          </script>
+          """
+              if launcher_script not in original_app:
+                  raise SystemExit("Could not find the known browser splash-skip script; refusing to patch")
+              app = original_app.replace(launcher_script, "", 1)
+
+              css_skip = "html.spacesv-browser-launch #introSplash{display:none!important}\n"
+              if css_skip not in app:
+                  raise SystemExit("Could not find the browser-only splash CSS rule; refusing to patch")
+              app = app.replace(css_skip, "", 1)
+
+              js_skip = " if(document.documentElement.classList.contains('spacesv-browser-launch')){intro.remove();return;}\n"
+              if js_skip not in app:
+                  raise SystemExit("Could not find the browser-only intro early-return; refusing to patch")
+              app = app.replace(js_skip, "", 1)
+
+              marker = '</div>\n<div id="authGate">'
+              fallback = """</div>
+          <script id="spacesv-intro-independent-failsafe">
+          (() => {
+            const finishIntro = () => {
+              const splash = document.getElementById('introSplash');
+              if (!splash) return;
+              document.body.classList.add('intro-done');
+              splash.classList.add('hide');
+              window.setTimeout(() => {
+                if (splash.isConnected) splash.remove();
+              }, 600);
+            };
+            // Runs independently of WebGL, canvas initialization, Firebase, and app startup.
+            window.setTimeout(finishIntro, 5200);
+          })();
+          </script>
+          <div id="authGate">"""
+              if app.count(marker) != 1:
+                  raise SystemExit("Could not locate unique splash/auth boundary")
+              app = app.replace(marker, fallback, 1)
+
+              if "spacesv-browser-launch" in app:
+                  raise SystemExit("Browser splash-skip code remains after patch")
+              if app.count('id="spacesv-intro-independent-failsafe"') != 1:
+                  raise SystemExit("Independent intro failsafe was not inserted exactly once")
+              if "introSplash" not in app or "introStarPath" not in app or "introTitleReveal" not in app:
+                  raise SystemExit("Original splash animation elements were unexpectedly altered")
+
+              with ZipFile(out, "w", compression=ZIP_DEFLATED, compresslevel=6) as zout:
+                  for info in zin.infolist():
+                      data = app.encode("utf-8") if info.filename == "app.html" else zin.read(info.filename)
+                      # Retain the original file metadata and contents for every non-app file.
+                      zout.writestr(info, data)
+
+          with ZipFile(src, "r") as oldz, ZipFile(out, "r") as newz:
+              if newz.testzip():
+                  raise SystemExit("Fixed ZIP failed integrity check")
+              if oldz.namelist() != newz.namelist():
+                  raise SystemExit("ZIP file list changed")
+              for name in oldz.namelist():
+                  if name != "app.html" and oldz.read(name) != newz.read(name):
+                      raise SystemExit("Unexpected changed file: " + name)
+              if hashlib.sha256(oldz.read(apk_names[0])).hexdigest() != hashlib.sha256(newz.read(apk_names[0])).hexdigest():
+                  raise SystemExit("APK bytes changed")
+              fixed_app = newz.read("app.html").decode("utf-8")
+              if "spacesv-intro-independent-failsafe" not in fixed_app:
+                  raise SystemExit("Failsafe missing from final archive")
+              if "spacesv-browser-launch" in fixed_app:
+                  raise SystemExit("Browser splash skip still present in final archive")
+
+          print("PASS: ZIP integrity")
+          print("PASS: only app.html changed")
+          print("PASS: APK bytes unchanged (" + original_apk_sha + ")")
+          print("PASS: browser intro animations retained")
+          print("PASS: independent 5.2-second intro failsafe inserted")
+          print("OUTPUT=" + str(out))
+          print("SIZE=" + str(out.stat().st_size))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spacesv-10-9-intro-splash-fixed
+          path: SpaceSV_10_9_IntroSplash_Fixed.zip
+          retention-days: 7
