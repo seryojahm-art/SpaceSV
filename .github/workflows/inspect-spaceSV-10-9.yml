@@ -1,0 +1,41 @@
+name: Inspect SpaceSV 10.9 browser source
+on:
+  push:
+    branches:
+      - fix/spacesv-intro-splash-20261215
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract browser source for inspection
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, json
+          archive = Path("SpaceSV_10_9_Browser_Fix_v2.zip")
+          if not archive.exists():
+              raise SystemExit("Original SpaceSV 10.9 ZIP not found")
+          with ZipFile(archive) as z:
+              names = z.namelist()
+              matches = [n for n in names if n.lower().endswith("/app.html") or n.lower() == "app.html"]
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected one app.html, found: {matches}")
+              info = z.getinfo(matches[0])
+              data = z.read(matches[0])
+              Path("inspection").mkdir(exist_ok=True)
+              Path("inspection/app.html").write_bytes(data)
+              Path("inspection/archive-files.json").write_text(json.dumps(names, ensure_ascii=False, indent=2), encoding="utf-8")
+              print("APP_PATH=" + matches[0])
+              print("APP_BYTES=" + str(len(data)))
+              print("APP_SHA256=" + hashlib.sha256(data).hexdigest())
+              print("FILES=" + str(len(names)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spacesv-10-9-source-inspection
+          path: inspection/
+          retention-days: 3
