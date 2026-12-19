@@ -35,6 +35,8 @@ cp -a "$SOURCE_DIR"/. "$ASSETS_DIR"/
 if [ -d "site-enhancements" ]; then
   cp site-enhancements/spacesv-enhancements.js "$ASSETS_DIR"/
   cp site-enhancements/spacesv-enhancements.css "$ASSETS_DIR"/
+  cp site-enhancements/space-assistant.js "$ASSETS_DIR"/
+  cp site-enhancements/space-assistant.css "$ASSETS_DIR"/
   python3 - "$ASSETS_DIR/index.html" <<'PY'
 from pathlib import Path
 import sys
