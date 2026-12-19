@@ -43,10 +43,16 @@ path = Path(sys.argv[1])
 html = path.read_text(encoding="utf-8")
 css = '<link rel="stylesheet" href="/spacesv-enhancements.css">'
 js = '<script defer src="/spacesv-enhancements.js"></script>'
+assistant_css = '<link rel="stylesheet" href="/space-assistant.css">'
+assistant_js = '<script defer src="/space-assistant.js"></script>'
+if assistant_css not in html:
+    html = html.replace("</head>", assistant_css + "\n</head>", 1)
 if css not in html:
     if "</head>" not in html:
         raise SystemExit("ERROR: cannot inject enhancements: </head> not found")
     html = html.replace("</head>", css + "\n</head>", 1)
+if assistant_js not in html:
+    html = html.replace("</body>", assistant_js + "\n</body>", 1)
 if js not in html:
     if "</body>" not in html:
         raise SystemExit("ERROR: cannot inject enhancements: </body> not found")
