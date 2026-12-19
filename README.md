@@ -1,35 +1,39 @@
-# SpaceSV — Independent Astronomy Project
+# SpaceSV — Independent Astronomy Project | Астрономический проект
 
-**SpaceSV** is an independent astronomy-focused digital project in development. Its goal is to bring sky exploration, astronomy education, and public project updates together in one connected experience.
+**SpaceSV** is an independent astronomy-focused digital project in development. It brings together a public astronomy website, sky exploration direction, astronomy education and public development announcements.
 
-- Main website: https://spacesv.pages.dev/
-- Public updates and announcements: https://spacesvai.seryojahm.workers.dev/
-- Project overview: https://spacesvai.seryojahm.workers.dev/about.html
-- Public AI-readable project summary: https://spacesvai.seryojahm.workers.dev/llms.txt
+**Official public links**
+- Main SpaceSV website: https://spacesv.pages.dev/
+- SpaceSV AI News — public announcements: https://spacesvai.seryojahm.workers.dev/
+- About SpaceSV: https://spacesvai.seryojahm.workers.dev/about.html
+- SpaceSV FAQ: https://spacesvai.seryojahm.workers.dev/faq.html
+- Machine-readable project overview: https://spacesvai.seryojahm.workers.dev/llms.txt
 
-## About the project
-
-SpaceSV is being developed for people interested in astronomy and the night sky. Its direction includes:
-
+## What is SpaceSV?
+SpaceSV is an independent astronomy digital project for people interested in the night sky and the universe. The project's direction includes:
 - Exploring the sky and celestial objects.
 - Astronomy education and learning resources.
 - Digital tools for astronomy enthusiasts.
-- Public announcements about development progress and released updates.
+- Public development updates and release announcements.
 
-This repository describes the project at a high level. Roadmap ideas are not claims that a feature has already shipped. Check the public update center for dated release announcements.
+The project is in development. Roadmap ideas are not claims that a feature has shipped; check dated public announcements for confirmed releases.
 
 ## Languages
-
-SpaceSV's public update center supports Russian, Armenian, and English.
+The public SpaceSV AI News website supports **Russian, Armenian and English**.
 
 ## Independence
-
 SpaceSV is an independent project and is not affiliated with or endorsed by NASA, ESA, or another space agency.
 
-## Հայերեն
-
-SpaceSV-ն մշակման փուլում գտնվող անկախ աստղագիտական թվային նախագիծ է։ Այն նպատակ ունի մեկտեղել երկնքի ուսումնասիրությունը, աստղագիտության ուսուցումը և նախագծի հրապարակային նորությունները։
-
 ## Русский
+SpaceSV — независимый астрономический цифровой проект в разработке. Он объединяет публичный сайт проекта, направление исследования неба, обучение астрономии и новости о разработке.
+- Главный сайт: https://spacesv.pages.dev/
+- Новости SpaceSV: https://spacesvai.seryojahm.workers.dev/
+- О проекте: https://spacesvai.seryojahm.workers.dev/about.html
+- Частые вопросы: https://spacesvai.seryojahm.workers.dev/faq.html
 
-SpaceSV — независимый астрономический цифровой проект в разработке. Его цель — объединить исследование неба, обучение астрономии и публичные новости о развитии проекта.
+## Հայերեն
+SpaceSV-ն մշակման փուլում գտնվող անկախ աստղագիտական թվային նախագիծ է։ Այն միավորում է նախագծի կայքը, երկնքի ուսումնասիրության ուղղությունը, աստղագիտության ուսուցումը և զարգացման հրապարակային նորությունները։
+- Հիմնական կայք՝ https://spacesv.pages.dev/
+- SpaceSV նորություններ՝ https://spacesvai.seryojahm.workers.dev/
+- Նախագծի մասին՝ https://spacesvai.seryojahm.workers.dev/about.html
+- Հաճախ տրվող հարցեր՝ https://spacesvai.seryojahm.workers.dev/faq.html
