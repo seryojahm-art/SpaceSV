@@ -1,0 +1,30 @@
+name: SpaceSV website build check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the published site package
+        run: bash ./prepare-assets.sh
+      - name: Check enhancement JavaScript
+        run: node --check ./SpaceSV_10_9_Browser_Fix_v2/spacesv-enhancements.js
+      - name: Verify required site files and injected assets
+        run: |
+          test -s SpaceSV_10_9_Browser_Fix_v2/index.html
+          test -s SpaceSV_10_9_Browser_Fix_v2/app.html
+          test -s SpaceSV_10_9_Browser_Fix_v2/spacesv-enhancements.css
+          grep -q 'spacesv-enhancements.css' SpaceSV_10_9_Browser_Fix_v2/index.html
+          grep -q 'spacesv-enhancements.js' SpaceSV_10_9_Browser_Fix_v2/index.html
