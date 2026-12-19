@@ -52,7 +52,8 @@
   }
   function applyLanguage(){
     const l=lang(),t=translations[l];root.querySelector('.ssv-ai-label').textContent=t.name;root.querySelector('.ssv-ai-title').textContent=t.name;root.querySelector('.ssv-ai-close').setAttribute('aria-label',t.close);
-    if(!messages.children.length)addMessage('assistant',t.hello+'\\n'+(l==='ru'?'Выбери вопрос ниже:':l==='hy'?'Ընտրիր հարցը ներքևում։':l==='en'?'Choose a question below:':'Choose a question below:'));\n    topics.innerHTML='';(TOPICS[l]||TOPICS.en).forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='ssv-ai-topic';b.textContent=(index+1)+'. '+item.label;b.addEventListener('click',()=>{addMessage('user',item.label);addMessage('assistant',(FAQ[l]||FAQ.en)[item.intent]);});topics.append(b);});
+    if(!messages.children.length)addMessage('assistant',t.hello+'\\n'+(l==='ru'?'Выбери вопрос ниже:':l==='hy'?'Ընտրիր հարցը ներքևում։':l==='en'?'Choose a question below:':'Choose a question below:'));
+    topics.innerHTML='';(TOPICS[l]||TOPICS.en).forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='ssv-ai-topic';b.textContent=(index+1)+'. '+item.label;b.addEventListener('click',()=>{addMessage('user',item.label);addMessage('assistant',(FAQ[l]||FAQ.en)[item.intent]);});topics.append(b);});
   }
   function addMessage(role,text){
     const item=document.createElement('article');item.className='ssv-ai-message '+role;const b=document.createElement('b');b.textContent=role==='user'?translations[lang()].you:'SpaceSV AI';const p=document.createElement('p');p.textContent=text;item.append(b,p);messages.append(item);messages.scrollTop=messages.scrollHeight;
