@@ -59,6 +59,46 @@ if js not in html:
     if "</body>" not in html:
         raise SystemExit("ERROR: cannot inject enhancements: </body> not found")
     html = html.replace("</body>", js + "\n</body>", 1)
+# Add accurate search metadata and structured data for the public project homepage.
+seo = """<meta name="description" content="SpaceSV is an independent astronomy project featuring sky exploration, astronomy learning resources, digital tools and development updates.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://spacesv.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpaceSV">
+<meta property="og:title" content="SpaceSV — Independent Astronomy Project">
+<meta property="og:description" content="Explore the sky, learn astronomy and follow the development of SpaceSV.">
+<meta property="og:url" content="https://spacesv.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SpaceSV — Independent Astronomy Project">
+<meta name="twitter:description" content="An independent astronomy project for sky exploration, learning and digital tools.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://spacesv.pages.dev/#website",
+      "url": "https://spacesv.pages.dev/",
+      "name": "SpaceSV",
+      "description": "Independent astronomy project for sky exploration, astronomy education and digital tools.",
+      "inLanguage": ["en", "ru", "hy"]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://spacesv.pages.dev/#project",
+      "name": "SpaceSV",
+      "url": "https://spacesv.pages.dev/",
+      "description": "An independent astronomy-focused digital project in development.",
+      "sameAs": [
+        "https://github.com/seryojahm-art/SpaceSV",
+        "https://spacesvai.seryojahm.workers.dev/"
+      ]
+    }
+  ]
+}
+</script>"""
+if 'name="description"' not in html and "</head>" in html:
+    html = html.replace("</head>", seo + "\\n</head>", 1)
 path.write_text(html, encoding="utf-8")
 PY
 fi
