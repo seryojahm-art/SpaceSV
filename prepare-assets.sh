@@ -29,6 +29,31 @@ fi
 rm -rf "$ASSETS_DIR"
 mkdir -p "$ASSETS_DIR"
 cp -a "$SOURCE_DIR"/. "$ASSETS_DIR"/
-rm -rf "$EXTRACT_DIR"
 
+# Apply small, separately versioned landing-page enhancements without
+# modifying the original APK, browser app, Firebase configuration or archive.
+if [ -d "site-enhancements" ]; then
+  cp site-enhancements/spacesv-enhancements.js "$ASSETS_DIR"/
+  cp site-enhancements/spacesv-enhancements.css "$ASSETS_DIR"/
+  python3 - "$ASSETS_DIR/index.html" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+html = path.read_text(encoding="utf-8")
+css = '<link rel="stylesheet" href="/spacesv-enhancements.css">'
+js = '<script defer src="/spacesv-enhancements.js"></script>'
+if css not in html:
+    if "</head>" not in html:
+        raise SystemExit("ERROR: cannot inject enhancements: </head> not found")
+    html = html.replace("</head>", css + "\n</head>", 1)
+if js not in html:
+    if "</body>" not in html:
+        raise SystemExit("ERROR: cannot inject enhancements: </body> not found")
+    html = html.replace("</body>", js + "\n</body>", 1)
+path.write_text(html, encoding="utf-8")
+PY
+fi
+
+rm -rf "$EXTRACT_DIR"
 echo "SpaceSV assets prepared in $ASSETS_DIR"
