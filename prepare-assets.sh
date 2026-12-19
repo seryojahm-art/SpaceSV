@@ -37,6 +37,7 @@ if [ -d "site-enhancements" ]; then
   cp site-enhancements/spacesv-enhancements.css "$ASSETS_DIR"/
   cp site-enhancements/space-assistant.js "$ASSETS_DIR"/
   cp site-enhancements/space-assistant.css "$ASSETS_DIR"/
+  cp site-enhancements/browser-launch-fix.js "$ASSETS_DIR"/
   python3 - "$ASSETS_DIR/index.html" <<'PY'
 from pathlib import Path
 import sys
@@ -45,6 +46,7 @@ path = Path(sys.argv[1])
 html = path.read_text(encoding="utf-8")
 css = '<link rel="stylesheet" href="/spacesv-enhancements.css">'
 js = '<script defer src="/spacesv-enhancements.js"></script>'
+browser_js = '<script defer src="/browser-launch-fix.js"></script>'
 assistant_css = '<link rel="stylesheet" href="/space-assistant.css">'
 assistant_js = '<script defer src="/space-assistant.js"></script>'
 if assistant_css not in html:
