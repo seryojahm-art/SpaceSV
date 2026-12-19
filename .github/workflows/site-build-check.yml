@@ -21,10 +21,14 @@ jobs:
         run: bash ./prepare-assets.sh
       - name: Check enhancement JavaScript
         run: node --check ./SpaceSV_10_9_Browser_Fix_v2/spacesv-enhancements.js
+          node --check ./SpaceSV_10_9_Browser_Fix_v2/space-assistant.js
       - name: Verify required site files and injected assets
         run: |
           test -s SpaceSV_10_9_Browser_Fix_v2/index.html
           test -s SpaceSV_10_9_Browser_Fix_v2/app.html
           test -s SpaceSV_10_9_Browser_Fix_v2/spacesv-enhancements.css
+          test -s SpaceSV_10_9_Browser_Fix_v2/space-assistant.css
           grep -q 'spacesv-enhancements.css' SpaceSV_10_9_Browser_Fix_v2/index.html
           grep -q 'spacesv-enhancements.js' SpaceSV_10_9_Browser_Fix_v2/index.html
+          grep -q 'space-assistant.css' SpaceSV_10_9_Browser_Fix_v2/index.html
+          grep -q 'space-assistant.js' SpaceSV_10_9_Browser_Fix_v2/index.html
