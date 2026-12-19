@@ -103,5 +103,20 @@ path.write_text(html, encoding="utf-8")
 PY
 fi
 
+
+# Publish crawl instructions and a sitemap with only verified public URLs.
+cat > "$ASSETS_DIR/robots.txt" <<'EOF'
+User-agent: *
+Allow: /
+Sitemap: https://spacesv.pages.dev/sitemap.xml
+EOF
+
+cat > "$ASSETS_DIR/sitemap.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://spacesv.pages.dev/</loc></url>
+</urlset>
+EOF
+
 rm -rf "$EXTRACT_DIR"
 echo "SpaceSV assets prepared in $ASSETS_DIR"
