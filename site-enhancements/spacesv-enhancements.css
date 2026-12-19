@@ -1,0 +1,11 @@
+/* SpaceSV landing-page usability enhancements */
+.ssv-skip-link{position:fixed;z-index:10002;top:12px;left:12px;transform:translateY(-160%);padding:11px 15px;border:1px solid rgba(160,145,255,.55);border-radius:11px;background:#10172f;color:#fff;font:700 13px/1.4 system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.ssv-skip-link:focus{transform:translateY(0)}
+#ssv-scroll-progress{position:fixed;z-index:10001;top:0;left:0;width:100%;height:3px;pointer-events:none;background:rgba(255,255,255,.035)}
+#ssv-scroll-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#8b7bff,#66d7ed);box-shadow:0 0 10px rgba(102,215,237,.45)}
+#ssv-back-to-top{position:fixed;z-index:10000;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:46px;height:46px;border:1px solid rgba(151,170,225,.35);border-radius:15px;background:rgba(13,21,47,.9);color:#f2f5ff;font:700 22px/1 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.3);backdrop-filter:blur(12px);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+#ssv-back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+#ssv-back-to-top:hover{border-color:rgba(112,217,237,.7);background:rgba(30,42,79,.96)}
+#ssv-back-to-top:focus-visible,.ssv-skip-link:focus-visible{outline:3px solid #72d9ed;outline-offset:3px}
+.nav a[aria-current="location"]{color:#fff;text-shadow:0 0 16px rgba(114,217,237,.3)}
+@media(prefers-reduced-motion:reduce){#ssv-back-to-top{transition:none}html{scroll-behavior:auto}}
