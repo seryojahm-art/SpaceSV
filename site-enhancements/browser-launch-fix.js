@@ -60,7 +60,14 @@
     link.href = APP_URL;
     link.className = 'ssv-browser-launch-fallback';
     link.setAttribute('data-browser-launch', 'true');
-    link.innerHTML = '<span aria-hidden="true">◎</span><span><b>Открыть SpaceSV в браузере</b><small>Запустить веб-версию без установки</small></span><span aria-hidden="true">↗</span>';
+    const locale = (document.documentElement.lang || 'ru').slice(0, 2).toLowerCase();
+    const copyByLocale = {
+      ru: ['Открыть SpaceSV в браузере', 'Запустить веб-версию без установки'],
+      hy: ['Բացել SpaceSV-ը բրաուզերում', 'Գործարկել վեբ տարբերակը՝ առանց տեղադրման'],
+      en: ['Open SpaceSV in browser', 'Launch the web version without installing']
+    };
+    const copy = copyByLocale[locale] || copyByLocale.ru;
+    link.innerHTML = '<span aria-hidden="true">◎</span><span><b>' + copy[0] + '</b><small>' + copy[1] + '</small></span><span aria-hidden="true">↗</span>';
     link.style.cssText = [
       'display:flex','align-items:center','gap:13px','width:min(100% - 36px,560px)',
       'margin:18px auto','padding:15px 18px','border:1px solid rgba(117,215,238,.42)',
