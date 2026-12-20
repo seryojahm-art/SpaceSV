@@ -30,6 +30,12 @@ rm -rf "$ASSETS_DIR"
 mkdir -p "$ASSETS_DIR"
 cp -a "$SOURCE_DIR"/. "$ASSETS_DIR"/
 
+# Replace the packaged browser app with the WebViewer HTML from the user's SpaceSV 10.9 AIA.
+BROWSER_APP_BUNDLE="browser-app/SpaceSV_Pages_Browser_Fix_10_9.zip"
+if [ -f "$BROWSER_APP_BUNDLE" ]; then
+  unzip -oq "$BROWSER_APP_BUNDLE" -d "$ASSETS_DIR"
+fi
+
 # Apply small, separately versioned landing-page enhancements without
 # modifying the original APK, browser app, Firebase configuration or archive.
 if [ -d "site-enhancements" ]; then
