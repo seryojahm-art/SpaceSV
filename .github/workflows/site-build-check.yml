@@ -32,3 +32,13 @@ jobs:
           grep -q 'spacesv-enhancements.js' SpaceSV_10_9_Browser_Fix_v2/index.html
           grep -q 'space-assistant.css' SpaceSV_10_9_Browser_Fix_v2/index.html
           grep -q 'space-assistant.js' SpaceSV_10_9_Browser_Fix_v2/index.html
+
+      - name: Verify the uploaded AIA browser app and local images
+        run: |
+          test -s SpaceSV_10_9_Browser_Fix_v2/app.html
+          test -s SpaceSV_10_9_Browser_Fix_v2/SpaceSV_10_2_FlightSimulator.js
+          test -s SpaceSV_10_9_Browser_Fix_v2/SpaceSV_Background.webp
+          test -s SpaceSV_10_9_Browser_Fix_v2/SpaceSV_Icon.webp
+          grep -q 'SpaceSV 10.9 — Multilingual Observatory' SpaceSV_10_9_Browser_Fix_v2/app.html
+          grep -q 'SpaceSV_Background.webp' SpaceSV_10_9_Browser_Fix_v2/app.html
+          grep -q 'ssv-image-fallback' SpaceSV_10_9_Browser_Fix_v2/app.html
