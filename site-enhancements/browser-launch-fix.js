@@ -66,8 +66,8 @@
       hy: ['Բացել SpaceSV-ը բրաուզերում', 'Գործարկել վեբ տարբերակը՝ առանց տեղադրման'],
       en: ['Open SpaceSV in browser', 'Launch the web version without installing']
     };
-    const copy = copyByLocale[locale] || copyByLocale.ru;
-    link.innerHTML = '<span aria-hidden="true">◎</span><span><b>' + copy[0] + '</b><small>' + copy[1] + '</small></span><span aria-hidden="true">↗</span>';
+    const localizedCopy = copyByLocale[locale] || copyByLocale.ru;
+    link.innerHTML = '<span aria-hidden="true">◎</span><span><b>' + localizedCopy[0] + '</b><small>' + localizedCopy[1] + '</small></span><span aria-hidden="true">↗</span>';
     link.style.cssText = [
       'display:flex','align-items:center','gap:13px','width:min(100% - 36px,560px)',
       'margin:18px auto','padding:15px 18px','border:1px solid rgba(117,215,238,.42)',
