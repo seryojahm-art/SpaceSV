@@ -124,5 +124,10 @@ cat > "$ASSETS_DIR/sitemap.xml" <<'EOF'
 </urlset>
 EOF
 
+# Include the Google Search Console verification file in the actual Pages output directory.
+if [ -f "google4ae9c7a4261474e1.html" ]; then
+  cp "google4ae9c7a4261474e1.html" "$ASSETS_DIR/"
+fi
+
 rm -rf "$EXTRACT_DIR"
 echo "SpaceSV assets prepared in $ASSETS_DIR"
