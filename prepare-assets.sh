@@ -64,7 +64,7 @@ if js not in html:
 if browser_js not in html:
     if "</body>" not in html:
         raise SystemExit("ERROR: cannot inject browser launch fix: </body> not found")
-    html = html.replace("</body>", browser_js + "\\n</body>", 1)
+    html = html.replace("</body>", browser_js + "\n</body>", 1)
 # Add accurate search metadata and structured data for the public project homepage.
 seo = """<meta name="description" content="SpaceSV is an independent astronomy project featuring sky exploration, astronomy learning resources, digital tools and development updates.">
 <meta name="robots" content="index,follow">
