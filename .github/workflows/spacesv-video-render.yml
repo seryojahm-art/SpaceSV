@@ -1,0 +1,56 @@
+name: SpaceSV Video Studio
+
+on:
+  push:
+    paths:
+      - 'video-jobs/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spacesv-video-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render vertical promo video
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Get source
+        uses: actions/checkout@v4
+
+      - name: Install render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          python -m pip install pillow numpy
+
+      - name: Select submitted video brief
+        id: brief
+        shell: bash
+        run: |
+          set -euo pipefail
+          JOB_FILE="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}" | grep -E '^video-jobs/[^/]+\.json$' | head -n 1 || true)"
+          if [ -z "$JOB_FILE" ]; then
+            JOB_FILE="$(find video-jobs -maxdepth 1 -type f -name '*.json' | sort | tail -n 1)"
+          fi
+          test -n "$JOB_FILE"
+          echo "job_file=$JOB_FILE" >> "$GITHUB_OUTPUT"
+          echo "Selected brief: $JOB_FILE"
+
+      - name: Render MP4
+        run: |
+          mkdir -p output
+          python video-studio/render.py "${{ steps.brief.outputs.job_file }}" --output output
+
+      - name: Upload finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: spacesv-video-${{ github.run_number }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 1
