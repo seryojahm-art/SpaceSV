@@ -74,6 +74,8 @@ def make_planet(size: int = 500) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
+_PLANET_CACHE: dict[int, Image.Image] = {}
+
 def draw_planet(frame: Image.Image, cx: int, cy: int, radius: int, t: float, planet: Image.Image) -> None:
     d = ImageDraw.Draw(frame, "RGBA")
     rx, ry = radius * 1.72, radius * 0.39
@@ -81,7 +83,9 @@ def draw_planet(frame: Image.Image, cx: int, cy: int, radius: int, t: float, pla
     d.ellipse((cx - rx * 0.92, cy - ry * 0.88, cx + rx * 0.92, cy + ry * 0.88),
               outline=(169, 151, 255, 95), width=2)
     size = radius * 2
-    sphere = planet.resize((size, size), Image.Resampling.LANCZOS)
+    if radius not in _PLANET_CACHE:
+        _PLANET_CACHE[radius] = planet.resize((size, size), Image.Resampling.LANCZOS)
+    sphere = _PLANET_CACHE[radius]
     frame.alpha_composite(sphere, (int(cx - radius), int(cy - radius)))
     d = ImageDraw.Draw(frame, "RGBA")
     # The foreground half of the rings gives the planet a layered, dimensional look.
@@ -159,10 +163,7 @@ def draw_centered(frame: Image.Image, text: str, y: int, size: int,
         ld.text((x, yy), line, font=f, fill=(*color, alpha),
                 stroke_width=1, stroke_fill=(45, 132, 205, int(alpha * 0.55)))
         yy += line_h + spacing
-    glow = layer.getchannel("A").filter(ImageFilter.GaussianBlur(13))
-    glow_layer = Image.new("RGBA", frame.size, (62, 161, 255, 0))
-    glow_layer.putalpha(glow.point(lambda v: int(v * 0.19)))
-    frame.alpha_composite(glow_layer)
+    # A crisp cyan stroke gives readable separation without expensive full-frame blur.
     frame.alpha_composite(layer)
 
 
