@@ -1,0 +1,67 @@
+name: Build S 26 Ultra Camera APK
+
+on:
+  push:
+    branches: [s26-ultra-android]
+    paths:
+      - "s26-ultra-android/**"
+      - ".github/workflows/s26-ultra-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: s26-ultra-android
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Copy APK with clear filename
+        run: cp app/build/outputs/apk/debug/app-debug.apk S26UltraCamera.apk
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: S26UltraCamera-APK
+          path: s26-ultra-android/S26UltraCamera.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: s26-camera-v1.0.0
+          name: S 26 Ultra Camera 1.0.0
+          body: |
+            Initial Android release of S 26 Ultra Camera.
+
+            The app opens the phone's stock camera for full-resolution processing and provides quick access to photo, video, Pro/night/moon and time-lapse modes where supported by the installed camera app.
+          files: s26-ultra-android/S26UltraCamera.apk
+          draft: false
+          prerelease: false
+          make_latest: true
